@@ -223,7 +223,12 @@ CLASS zcl_abapgit_gui_page IMPLEMENTATION.
         ii_html->add( '<link rel="stylesheet" type="text/css" href="css/theme-dark.css">' ).
       WHEN zcl_abapgit_settings=>c_ui_theme-belize.
         ii_html->add( '<link rel="stylesheet" type="text/css" href="css/theme-belize-blue.css">' ).
+      WHEN zcl_abapgit_settings=>c_ui_theme-fiori.
+        ii_html->add( '<link rel="stylesheet" type="text/css" href="css/theme-fiori.css">' ).
     ENDCASE.
+
+    " Mobile layout, media queries only (after the theme so it can override sizes)
+    ii_html->add( '<link rel="stylesheet" type="text/css" href="css/mobile.css">' ).
 
     " Page stylesheets
     IF ms_control-extra_css_url IS NOT INITIAL.
@@ -241,6 +246,7 @@ CLASS zcl_abapgit_gui_page IMPLEMENTATION.
 
     ri_html->add( '<meta http-equiv="content-type" content="text/html; charset=utf-8">' ).
     ri_html->add( '<meta http-equiv="X-UA-Compatible" content="IE=11,10,9,8" />' ).
+    ri_html->add( '<meta name="viewport" content="width=device-width, initial-scale=1">' ).
 
     ri_html->add( '<title>abapGit</title>' ).
 

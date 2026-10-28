@@ -1,0 +1,124 @@
+/*
+ * ABAPGIT MOBILE CSS
+ * Lanka Tiles addition: loaded for every theme. All rules sit in media
+ * queries, so wide windows (desktop SAP GUI) are not affected.
+ */
+
+/* TOUCH SCREENS (phones and tablets): bigger tap targets */
+
+@media (pointer: coarse) {
+  .nav-container ul a { line-height: 40px; }
+  .nav-container ul ul a { padding: 12px 16px; }
+  .repo_tab td,
+  .repo-overview td,
+  table.default-table td {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  input, select, textarea { min-height: 40px; }
+}
+
+/* NARROW SCREENS (phones, portrait tablets) */
+
+@media (max-width: 768px) {
+
+  body { font-size: 15px; }
+  body.centered { max-width: none; }
+
+  /* inputs below 16px make iOS zoom in on focus */
+  input, select, textarea { font-size: 16px; max-width: 100%; }
+
+  /* header: logo + title on one line, page menu wraps below */
+  div#header { padding: 0.25rem 0.5rem; }
+  div#header .logo { font-size: 1.25rem; }
+  div#header .page-title {
+    font-size: 1rem;
+    max-width: 70vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  div#header > div.float-right {
+    display: block;
+    float: none;
+    width: 100%;
+  }
+
+  /* menus wrap instead of running off screen */
+  /* top level only: submenus stay hover dropdowns */
+  .nav-container > ul,
+  .nav-container.float-right > ul {
+    float: none;
+    display: flex;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .nav-container > ul > li { float: none; }
+  .nav-container ul ul {
+    max-height: 70vh;
+    max-width: 90vw;
+  }
+  .nav-container ul ul li { min-width: 200px; }
+  .nav-container ul ul ul {
+    position: static;
+    box-shadow: none;
+    padding-left: 1rem;
+  }
+  .nav-container.corner { position: static; }
+
+  /* sticky bars are capped at 47px high, which cuts a wrapped menu */
+  .sticky,
+  .sticky_full_width {
+    position: static;
+    max-height: none;
+    max-width: none;
+    width: auto;
+  }
+  .sticky + .not_sticky,
+  .sticky_full_width + .not_sticky {
+    padding-top: 0;
+  }
+  /* separate rule: browsers without :has() drop the whole selector list */
+  .sticky:has(.browser-control-warning) + .not_sticky,
+  .sticky_full_width:has(.browser-control-warning) + .not_sticky {
+    padding-top: 0;
+  }
+
+  /* wide tables scroll sideways inside their card */
+  div.repo-overview,
+  div.repo_container,
+  div.default-table-container,
+  div.diff_content {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  div.repo,
+  div.repo-overview { margin: 0.5rem; padding: 0.5rem; }
+  .repo-overview .ro-detail { display: none !important; }
+  .repo-overview td.labels { max-width: none; }
+  .repo-overview-toolbar { padding: 0.5rem; }
+  .repo_tab td.transport { display: none; }
+
+  .repo_name span.name { font-size: 1.1rem; }
+  .repo_name a.url,
+  .repo_name span.url {
+    display: block;
+    margin-left: 0;
+    font-size: 0.85rem;
+    word-break: break-all;
+  }
+  .repo_attr { font-size: 0.9rem; }
+
+  /* dialogs and settings forms use the full width */
+  .dialog,
+  .modal-guts .dialog {
+    width: auto !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .modal { width: 95vw !important; max-width: 95vw; }
+
+  /* footer: keep only the logo and version */
+  div#footer td.sponsor,
+  div#footer td#debug-output { display: none; }
+}

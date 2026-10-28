@@ -83,6 +83,22 @@ CLASS zcl_abapgit_ui_factory IMPLEMENTATION.
       iv_mime_name = 'ZABAPGIT_CSS_THEME_BELIZE_BLUE'
       iv_inline    = lo_buf->join_w_newline_and_flush( ) ).
 
+    " @@abapmerge include zabapgit_css_theme_fiori.w3mi.data.css > lo_buf->add( '$$' ).
+    li_asset_man->register_asset(
+      iv_url       = 'css/theme-fiori.css'
+      iv_type      = 'text/css'
+      iv_cacheable = abap_false
+      iv_mime_name = 'ZABAPGIT_CSS_THEME_FIORI'
+      iv_inline    = lo_buf->join_w_newline_and_flush( ) ).
+
+    " @@abapmerge include zabapgit_css_mobile.w3mi.data.css > lo_buf->add( '$$' ).
+    li_asset_man->register_asset(
+      iv_url       = 'css/mobile.css'
+      iv_type      = 'text/css'
+      iv_cacheable = abap_false
+      iv_mime_name = 'ZABAPGIT_CSS_MOBILE'
+      iv_inline    = lo_buf->join_w_newline_and_flush( ) ).
+
     " @@abapmerge include zabapgit_js_common.w3mi.data.js > lo_buf->add( '$$' ).
     li_asset_man->register_asset(
       iv_url       = 'js/common.js'
