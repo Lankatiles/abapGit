@@ -794,7 +794,9 @@ CLASS zcl_abapgit_gui_page_repo_over IMPLEMENTATION.
       lv_repo_type_icon = 'plug/darkgrey'.
     ENDIF.
 
-    ii_html->td( ii_html->icon( lv_repo_type_icon ) ).
+    ii_html->td(
+      iv_class   = 'ro-type'
+      iv_content = ii_html->icon( lv_repo_type_icon ) ).
 
     " Repo name
     IF is_repo-write_protected = abap_true.
@@ -811,7 +813,8 @@ CLASS zcl_abapgit_gui_page_repo_over IMPLEMENTATION.
     ENDIF.
 
     ii_html->td(
-      ii_html->a(
+      iv_class   = 'ro-name'
+      iv_content = ii_html->a(
         iv_txt = is_repo-name
         iv_act = |{ c_action-select }?key={ is_repo-key }| ) && lv_lock && lv_flow ).
 
@@ -827,25 +830,31 @@ CLASS zcl_abapgit_gui_page_repo_over IMPLEMENTATION.
     ENDIF.
 
     " Package
-    ii_html->td( ii_content = zcl_abapgit_gui_chunk_lib=>render_package_name(
-      iv_package        = is_repo-package
-      iv_suppress_title = boolc( NOT ms_list_settings-only_favorites = abap_true ) ) ).
+    ii_html->td(
+      iv_class   = 'ro-package'
+      ii_content = zcl_abapgit_gui_chunk_lib=>render_package_name(
+        iv_package        = is_repo-package
+        iv_suppress_title = boolc( NOT ms_list_settings-only_favorites = abap_true ) ) ).
 
     " Repo URL
     IF lv_is_online_repo = abap_true.
-      ii_html->td( ii_content = zcl_abapgit_gui_chunk_lib=>render_repo_url(
-        iv_url = is_repo-url
-        iv_render_remote_edit_for_key = is_repo-key ) ).
+      ii_html->td(
+        iv_class   = 'ro-url'
+        ii_content = zcl_abapgit_gui_chunk_lib=>render_repo_url(
+          iv_url = is_repo-url
+          iv_render_remote_edit_for_key = is_repo-key ) ).
     ELSE.
-      ii_html->td( ).
+      ii_html->td( iv_class = 'ro-url' ).
     ENDIF.
 
     " Branch
     IF is_repo-branch IS INITIAL.
-      ii_html->td( ).
+      ii_html->td( iv_class = 'ro-branch' ).
     ELSEIF is_repo-offline = abap_false.
       li_repo_online ?= zcl_abapgit_repo_srv=>get_instance( )->get( is_repo-key ).
-      ii_html->td( ii_content = zcl_abapgit_gui_chunk_lib=>render_branch_name( ii_repo_online = li_repo_online ) ).
+      ii_html->td(
+        iv_class   = 'ro-branch'
+        ii_content = zcl_abapgit_gui_chunk_lib=>render_branch_name( ii_repo_online = li_repo_online ) ).
     ENDIF.
 
     " Details: deserialized by

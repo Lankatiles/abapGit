@@ -1,16 +1,15 @@
 /*
  * ABAPGIT MOBILE CSS
  * Lanka Tiles addition: loaded for every theme. All rules sit in media
- * queries, so wide windows (desktop SAP GUI) are not affected.
+ * queries, so wide windows (desktop SAP GUI) are not affected. Layout only:
+ * colors come from the theme (neutral rgba borders work on light and dark).
  */
 
 /* TOUCH SCREENS (phones and tablets): bigger tap targets */
 
 @media (pointer: coarse) {
-  .nav-container ul a { line-height: 40px; }
   .nav-container ul ul a { padding: 12px 16px; }
   .repo_tab td,
-  .repo-overview td,
   table.default-table td {
     padding-top: 8px;
     padding-bottom: 8px;
@@ -24,12 +23,15 @@
 
   body { font-size: 15px; }
   body.centered { max-width: none; }
+  /* width:100% plus the default body margin is wider than the screen */
+  body.full_width { width: auto; }
 
   /* inputs below 16px make iOS zoom in on focus */
-  input, select, textarea { font-size: 16px; max-width: 100%; }
+  input, select, textarea { font-size: 16px; max-width: 100%; box-sizing: border-box; }
 
-  /* header: logo + title on one line, page menu wraps below */
-  div#header { padding: 0.25rem 0.5rem; }
+  /* HEADER: logo + title on one line, page menu below it */
+
+  div#header { padding: 0.375rem 0.75rem; }
   div#header .logo { font-size: 1.25rem; }
   div#header .page-title {
     font-size: 1rem;
@@ -42,10 +44,14 @@
     display: block;
     float: none;
     width: 100%;
+    margin-top: 0.25rem;
   }
 
-  /* menus wrap instead of running off screen */
-  /* top level only: submenus stay hover dropdowns */
+  /* TOOLBARS: compact wrapping row (top level only, submenus stay dropdowns;
+     no horizontal scrolling here, it would clip the dropdowns) */
+
+  /* floated toolbars escape their parent's height and drift off screen */
+  .nav-container.float-right { float: none; }
   .nav-container > ul,
   .nav-container.float-right > ul {
     float: none;
@@ -54,6 +60,11 @@
     white-space: normal;
   }
   .nav-container > ul > li { float: none; }
+  .nav-container > ul > li > a {
+    font-size: 0.85rem;
+    line-height: 30px;
+    padding: 0 10px;
+  }
   .nav-container ul ul {
     max-height: 70vh;
     max-width: 90vw;
@@ -84,21 +95,124 @@
     padding-top: 0;
   }
 
-  /* wide tables scroll sideways inside their card */
-  div.repo-overview,
-  div.repo_container,
-  div.default-table-container,
-  div.diff_content {
+  /* REPOSITORY LIST: search box, chip toggles, label strip */
+
+  div.repo-overview { margin: 0.5rem; padding: 0.5rem 0.75rem 0.75rem; }
+  .repo-overview-toolbar { padding: 0.25rem 0 0.5rem; }
+  .repo-overview-toolbar form.inline {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  .repo-overview-toolbar form.inline label { display: none; }
+  .repo-overview-toolbar form.inline input[type="text"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 1.25rem;
+    padding-left: 1rem;
+  }
+  .repo-overview-toolbar .form-field-help-tooltip { margin-left: 0.5rem; }
+  .repo-overview-toolbar .toolbar-light {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding-left: 0;
+  }
+  .repo-overview-toolbar .toolbar-light a {
+    display: inline-block;
+    border: 1px solid rgba(127, 127, 127, 0.35);
+    border-radius: 1rem;
+    padding: 2px 12px;
+    margin-right: 6px;
+  }
+  .repo-overview-toolbar > .nav-container { margin-top: 0.25rem; }
+
+  /* labels: one swipeable line instead of a block of rows */
+  .repo-label-catalog {
+    margin-top: 0;
+    padding: 0 0 0.5rem;
+    white-space: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  div.repo,
-  div.repo-overview { margin: 0.5rem; padding: 0.5rem; }
-  .repo-overview .ro-detail { display: none !important; }
-  .repo-overview td.labels { max-width: none; }
-  .repo-overview-toolbar { padding: 0.5rem; }
-  .repo_tab td.transport { display: none; }
+  .repo-label-catalog > label { display: none; }
+  .repo-label-catalog ul.repo-labels { white-space: nowrap; }
+  .repo-label-catalog ul.repo-labels li { margin-bottom: 0; }
 
+  /* REPOSITORY LIST: table rows become cards
+     line 1: favorite, type, name, open arrow
+     line 2: labels, package, branch */
+
+  .repo-overview table,
+  .repo-overview tbody { display: block; width: 100%; font-size: 1rem; }
+  .repo-overview thead { display: none; }
+  .repo-overview tfoot { display: block; font-size: 0.85rem; }
+  .repo-overview tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 0.5rem;
+    padding: 0.5rem 0.25rem;
+    border: 1px solid rgba(127, 127, 127, 0.25) !important;
+    border-radius: 0.75rem;
+  }
+  .repo-overview tbody td {
+    display: block;
+    border: none;
+    padding: 2px 4px;
+  }
+  .repo-overview tbody td:empty,
+  .repo-overview tbody td.ro-url,
+  .repo-overview tbody td.ro-detail { display: none !important; }
+  .repo-overview td.wmin  { order: 1; width: 28px; padding: 2px 0; text-align: center; }
+  .repo-overview td.ro-type { order: 2; width: 28px; padding: 2px 0; text-align: center; }
+  .repo-overview td.ro-name {
+    order: 3;
+    flex: 1 1 calc(100% - 96px);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.05rem;
+  }
+  .repo-overview td.ro-go { order: 4; width: 28px; text-align: center; font-size: 1.25rem; }
+  .repo-overview td.labels { order: 5; max-width: none; }
+  .repo-overview td.ro-package { order: 6; }
+  .repo-overview td.ro-branch { order: 7; }
+  .repo-overview td.labels,
+  .repo-overview td.ro-package,
+  .repo-overview td.ro-branch { font-size: 0.85rem; padding-top: 4px; }
+  .repo-overview tbody tr:hover td { background-color: transparent; }
+  .repo-overview tbody tr.selected {
+    border: 2px solid rgba(0, 112, 242, 0.85) !important;
+  }
+
+  /* repo actions (shown once a repo is tapped): Fiori footer bar */
+  .repo-overview-toolbar > .nav-container {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    margin: 0;
+    padding: 6px 8px;
+    background-color: #FFFFFF;
+    box-shadow: 0 -0.125rem 0.5rem 0 rgba(34, 53, 72, 0.2);
+  }
+  .repo-overview-toolbar > .nav-container > ul { justify-content: center; }
+  /* dropdowns (More) open upwards from the footer */
+  .repo-overview-toolbar > .nav-container ul ul {
+    top: auto;
+    bottom: 100%;
+  }
+  /* separate rule: no repo selected yet, no empty footer */
+  .repo-overview-toolbar > .nav-container:not(:has(li.enabled)) { display: none; }
+  /* room so the footer does not cover the last card */
+  div.repo-overview { padding-bottom: 7rem; }
+
+  /* INSIDE A REPOSITORY */
+
+  div.repo { margin: 0.5rem; padding: 0.5rem 0.75rem; }
   .repo_name span.name { font-size: 1.1rem; }
   .repo_name a.url,
   .repo_name span.url {
@@ -107,18 +221,83 @@
     font-size: 0.85rem;
     word-break: break-all;
   }
-  .repo_attr { font-size: 0.9rem; }
+  /* repo header is a two-cell table: name/url over the attribute chips */
+  td.repo_name,
+  td.repo_attr { display: block; width: auto; }
+  .repo_attr { font-size: 0.85rem; float: none !important; text-align: left !important; }
+  .repo_attr span { display: inline-block; margin: 2px 6px 2px 0; }
+  div.repo_container,
+  div.default-table-container,
+  div.diff_content,
+  div.stage-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* object rows become cards: icon, type, name, status / files below */
+  table.repo_tab,
+  table.repo_tab tbody { display: block; width: 100%; border: none; }
+  table.repo_tab th { display: none; }
+  table.repo_tab tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 6px 2px;
+  }
+  table.repo_tab td { display: block; border: none; }
+  .repo_tab td.transport,
+  .repo_tab td.user { display: none; }
+  .repo_tab td.icon { width: 24px; padding: 2px 4px 2px 0; }
+  .repo_tab td.type {
+    width: auto;
+    padding: 1px 6px;
+    font-size: 0.75rem;
+    border: 1px solid rgba(127, 127, 127, 0.35);
+    border-radius: 1rem;
+  }
+  .repo_tab td.object {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 8px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+  .repo_tab td.cmd { min-width: 0; padding-right: 4px; }
+  .repo_tab td.files,
+  .repo_tab td.filename {
+    order: 10;
+    flex: 1 1 100%;
+    padding: 2px 0 0 28px;
+    font-size: 0.8rem;
+    opacity: 0.75;
+    word-break: break-all;
+  }
 
-  /* dialogs and settings forms use the full width */
+  /* diff: smaller code font so more of a line fits */
+  table.diff_tab { font-size: 12px; }
+  div.diff_head { word-break: break-all; }
+
+  /* DIALOGS, SETTINGS, COMMIT: full width */
+
   .dialog,
   .modal-guts .dialog {
     width: auto !important;
     max-width: 100%;
     box-sizing: border-box;
   }
+  .dialog input[type="text"],
+  .dialog textarea,
+  .dialog select { width: 100%; }
+  .dialog li.dialog-commands a,
+  .dialog input[type="submit"] {
+    display: inline-block;
+    min-height: 40px;
+    line-height: 40px;
+    padding: 0 16px;
+  }
   .modal { width: 95vw !important; max-width: 95vw; }
 
-  /* footer: keep only the logo and version */
+  /* FOOTER: keep only the logo and version */
+
   div#footer td.sponsor,
   div#footer td#debug-output { display: none; }
 }
